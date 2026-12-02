@@ -130,6 +130,24 @@
     }
   }
 
+  // Hero announcement: flip from "pre-save" to "listen" once it's the release date in Eastern time.
+  const announce = document.querySelector(".hero-announce[data-release]");
+  if (announce) {
+    const easternIso = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "America/New_York",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+
+    if (easternIso >= announce.dataset.release) {
+      const text = announce.querySelector(".hero-announce-text");
+      const btn = announce.querySelector(".btn");
+      if (text && announce.dataset.afterText) text.textContent = announce.dataset.afterText;
+      if (btn && announce.dataset.afterBtn) btn.textContent = announce.dataset.afterBtn;
+    }
+  }
+
   const links = [...document.querySelectorAll(".jump a")];
   const sections = links
     .map((link) => {
